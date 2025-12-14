@@ -1,0 +1,104 @@
+/* FILE: webcalculator/static/css/style.css */
+:root {
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #0b5ed7;
+  --accent-dark: #084298;
+  --op-bg: #f59e0b;
+  --op-bg-dark: #b45309;
+  --btn-radius: 6px;
+  --btn-font: 1.1rem;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg), #eef2ff 120%);
+  color: #111827;
+}
+
+.container { max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; }
+
+.calc-app { display: flex; justify-content: center; align-items: center; padding: 1rem; }
+.calc-window {
+  width: 360px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, .08);
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.display {
+  height: 72px;
+  background: linear-gradient(180deg, #f9fafb, #f3f4f6);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: right;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #0f172a;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 56px;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn {
+  border: none;
+  border-radius: var(--btn-radius);
+  font-size: var(--btn-font);
+  cursor: pointer;
+  transition: transform .06s ease, box-shadow .06s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  color: #0f172a;
+  box-shadow: 0 2px 0 rgba(15,23,42,0.04);
+}
+
+.btn:active { transform: translateY(1px); }
+.btn:focus { outline: 3px solid rgba(11,94,215,0.12); }
+
+.btn.op {
+  background: var(--op-bg);
+  color: #fff;
+  font-weight: 700;
+}
+.btn.op:hover { background: var(--op-bg-dark); }
+
+.btn.func {
+  background: #e6edf9;
+  color: var(--accent-dark);
+}
+
+.btn.equal {
+  background: var(--accent);
+  color: #fff;
+  grid-column: 3 / 5;
+  font-weight: 700;
+}
+.btn.equal:hover { background: var(--accent-dark); }
+
+.btn.zero {
+  grid-column: 1 / 3;
+  justify-content: flex-start;
+  padding-left: 24px;
+}
+
+@media (max-width: 420px) {
+  .calc-window { width: 320px; padding: 12px; }
+  .display { height: 64px; font-size: 1.25rem; }
+  .keypad { grid-auto-rows: 52px; gap: 8px; }
+}
+
+.hint { margin-top: 10px; color: var(--muted); font-size: 0.85rem; text-align: center; }

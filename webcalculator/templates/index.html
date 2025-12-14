@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="calc-app" role="application" aria-label="Web Calculator">
+    <div class="calc-window">
+      <div class="display" id="display" aria-live="polite" aria-atomic="true">0</div>
+      <form id="calc-form" action="/calculate" method="post" novalidate>
+        <!-- Hidden inputs used to submit to server -->
+        <input type="hidden" name="a" id="input-a" value="">
+        <input type="hidden" name="b" id="input-b" value="">
+        <input type="hidden" name="operator" id="input-operator" value="">
+
+        <!-- Keypad -->
+        <div class="keypad" role="group" aria-label="Calculator keypad">
+          <!-- First row: Clear, Backspace, Divide -->
+          <button type="button" class="btn func" data-action="clear" aria-label="Clear (Escape)">C</button>
+          <button type="button" class="btn func" data-action="backspace" aria-label="Backspace (Backspace)">←</button>
+          <button type="button" class="btn op" data-op="/" aria-label="Divide ( / )">÷</button>
+
+          <!-- Digits and multiply -->
+          <button type="button" class="btn digit" data-digit="7">7</button>
+          <button type="button" class="btn digit" data-digit="8">8</button>
+          <button type="button" class="btn digit" data-digit="9">9</button>
+          <button type="button" class="btn op" data-op="*" aria-label="Multiply ( * )">×</button>
+
+          <button type="button" class="btn digit" data-digit="4">4</button>
+          <button type="button" class="btn digit" data-digit="5">5</button>
+          <button type="button" class="btn digit" data-digit="6">6</button>
+          <button type="button" class="btn op" data-op="-" aria-label="Minus ( - )">−</button>
+
+          <button type="button" class="btn digit" data-digit="1">1</button>
+          <button type="button" class="btn digit" data-digit="2">2</button>
+          <button type="button" class="btn digit" data-digit="3">3</button>
+          <button type="button" class="btn op equal-col" data-op="+" aria-label="Plus ( + )">＋</button>
+
+          <!-- Bottom row: 0, ., equals -->
+          <button type="button" class="btn digit zero" data-digit="0">0</button>
+          <button type="button" class="btn digit" data-digit=".">.</button>
+          <button type="button" class="btn func equal" data-action="equals" aria-label="Equals (Enter)">=</button>
+        </div>
+      </form>
+      <div class="hint">
+        <small>Keyboard: 0-9 . + - * / | Enter = compute | Backspace = ← | Esc = C</small>
+      </div>
+    </div>
+  </div>
+{% endblock %}
